@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Document Analyzer AI</title>
+    <meta name="description" content="AI-powered tool to extract police, law enforcement, and crime-related news from documents.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>Forensic Analyzer AI</h1>
+            </div>
+            <p class="subtitle">Extract intelligence from police, law enforcement, and crime documents.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-section" id="upload-section">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p>Drag & Drop PDFs or Images here</p>
+                    <span class="or-text">or</span>
+                    <button class="btn-primary" id="browse-btn">Browse Files</button>
+                    <input type="file" id="file-input" multiple accept=".pdf, image/jpeg, image/png, image/webp, image/heic" hidden>
+                </div>
+                
+                <div class="selected-files" id="selected-files" style="display: none;">
+                    <h3>Selected Files:</h3>
+                    <ul id="file-list"></ul>
+                    <button class="btn-analyze" id="analyze-btn">Analyze Documents</button>
+                </div>
+            </section>
+
+            <section class="loading-section" id="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p>Forensic AI is analyzing documents...</p>
+                <p class="loading-subtext">Extracting entities, categorizing crime events, and generating reports.</p>
+            </section>
+
+            <section class="results-section" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Report</h2>
+                    <button class="btn-secondary" id="reset-btn">New Analysis</button>
+                </div>
+                <div class="markdown-body" id="report-container">
+                    <!-- Report content will be injected here -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Forensic AI Systems. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
